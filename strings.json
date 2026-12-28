@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Schiphol API credentials",
+        "description": "Create an application on developer.schiphol.nl and copy its OAuth2 client credentials and token endpoint here.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "token_url": "Token URL",
+          "audience": "Audience"
+        }
+      },
+      "watchlist": {
+        "title": "Watchlist",
+        "description": "One registration per line, optionally followed by a comma and a nickname, e.g. `PH-BHA, KLM 787`. Lines starting with # are ignored.",
+        "data": {
+          "watchlist": "Registrations",
+          "threshold_minutes": "Notify when landing within",
+          "scan_interval_minutes": "Poll interval"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter Schiphol credentials",
+        "description": "The Schiphol API rejected the stored credentials.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "token_url": "Token URL",
+          "audience": "Audience"
+        }
+      }
+    },
+    "error": {
+      "token_rejected": "Step 1 failed: the token endpoint rejected the Client ID/secret or audience. Details are in Settings → System → Logs.",
+      "api_forbidden": "Step 2 failed: a token was issued, but the Flight API refused it. Check that your app's subscription to the Flight API is Approved. Details are in the log.",
+      "cannot_connect": "Could not reach Schiphol. Details are in the log."
+    },
+    "abort": {
+      "already_configured": "This client ID is already configured.",
+      "reauth_successful": "Credentials updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AMS Watch settings",
+        "description": "One registration per line, optionally `REG, nickname`.",
+        "data": {
+          "watchlist": "Registrations",
+          "threshold_minutes": "Notify when landing within",
+          "scan_interval_minutes": "Poll interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "inbound": {
+        "name": "Watchlist inbound"
+      },
+      "next_arrival": {
+        "name": "Next watched arrival"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Schiphol API-gegevens",
+        "description": "Maak een applicatie aan op developer.schiphol.nl en vul hier de OAuth2-clientgegevens en het token-endpoint in.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client-secret",
+          "token_url": "Token URL",
+          "audience": "Audience"
+        }
+      },
+      "watchlist": {
+        "title": "Volglijst",
+        "description": "Eén registratie per regel, optioneel gevolgd door een komma en een bijnaam, bijv. `PH-BHA, KLM 787`. Regels met # worden genegeerd.",
+        "data": {
+          "watchlist": "Registraties",
+          "threshold_minutes": "Melden bij landing binnen",
+          "scan_interval_minutes": "Poll-interval"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Schiphol-gegevens opnieuw invoeren",
+        "description": "De Schiphol API heeft de opgeslagen gegevens geweigerd.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "token_url": "Token URL",
+          "audience": "Audience"
+        }
+      }
+    },
+    "error": {
+      "token_rejected": "Stap 1 mislukt: het token-endpoint weigert Client ID/secret of audience. Details staan in Instellingen → Systeem → Logboeken.",
+      "api_forbidden": "Stap 2 mislukt: er is wel een token, maar de Flight API weigert het. Controleer of je app-abonnement op de Flight API Approved is. Details staan in het logboek.",
+      "cannot_connect": "Schiphol niet bereikbaar. Details staan in het logboek."
+    },
+    "abort": {
+      "already_configured": "Deze client-ID is al ingesteld.",
+      "reauth_successful": "Gegevens bijgewerkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AMS Watch-instellingen",
+        "description": "Eén registratie per regel, optioneel `REG, bijnaam`.",
+        "data": {
+          "watchlist": "Registraties",
+          "threshold_minutes": "Melden bij landing binnen",
+          "scan_interval_minutes": "Poll-interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "inbound": {
+        "name": "Volglijst inkomend"
+      },
+      "next_arrival": {
+        "name": "Volgende gevolgde landing"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "domain": "ams_watch",
+  "name": "AMS Watch",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://developer.schiphol.nl",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.1"
+}
